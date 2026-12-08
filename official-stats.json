@@ -1,0 +1,114 @@
+{
+  "updated_at": "2026-12-08T15:05:48+09:00",
+  "ranking_dates": {
+    "daily": "2026-12-07",
+    "weekly": "2026-12-01",
+    "monthly": "2026-12-01"
+  },
+  "works": [
+    {
+      "ncode": "n9971mp",
+      "title": "剣を持たない救国のサラリーマン",
+      "weekly_unique": 0,
+      "global_point": 12,
+      "weekly_point": 0,
+      "fav_novel_cnt": 1,
+      "ranks": {
+        "daily": null,
+        "weekly": null,
+        "monthly": null
+      }
+    },
+    {
+      "ncode": "n4795mp",
+      "title": "毒の泉…あれ温泉なので大歓迎です",
+      "weekly_unique": 0,
+      "global_point": 208,
+      "weekly_point": 0,
+      "fav_novel_cnt": 33,
+      "ranks": {
+        "daily": null,
+        "weekly": null,
+        "monthly": null
+      }
+    },
+    {
+      "ncode": "n5913mo",
+      "title": "無能と呼ばれた公爵令嬢は静かに家を出る",
+      "weekly_unique": 0,
+      "global_point": 198,
+      "weekly_point": 0,
+      "fav_novel_cnt": 39,
+      "ranks": {
+        "daily": null,
+        "weekly": null,
+        "monthly": null
+      }
+    },
+    {
+      "ncode": "n2451mp",
+      "title": "婚約破棄された結界令嬢が王都を去ったら",
+      "weekly_unique": 0,
+      "global_point": 144,
+      "weekly_point": 0,
+      "fav_novel_cnt": 24,
+      "ranks": {
+        "daily": null,
+        "weekly": null,
+        "monthly": null
+      }
+    },
+    {
+      "ncode": "n4374mp",
+      "title": "書かねば、残らぬ",
+      "weekly_unique": 0,
+      "global_point": 8,
+      "weekly_point": 0,
+      "fav_novel_cnt": 0,
+      "ranks": {
+        "daily": null,
+        "weekly": null,
+        "monthly": null
+      }
+    },
+    {
+      "ncode": "n9265mq",
+      "title": "黒うさぎは聞いている",
+      "weekly_unique": 0,
+      "global_point": 204,
+      "weekly_point": 0,
+      "fav_novel_cnt": 40,
+      "ranks": {
+        "daily": null,
+        "weekly": null,
+        "monthly": null
+      }
+    },
+    {
+      "ncode": "n0539mr",
+      "title": "売れない5人組アイドルで人気4位の私ですが",
+      "weekly_unique": 0,
+      "global_point": 56,
+      "weekly_point": 0,
+      "fav_novel_cnt": 15,
+      "ranks": {
+        "daily": null,
+        "weekly": null,
+        "monthly": null
+      }
+    },
+    {
+      "ncode": "n6206mr",
+      "title": "凍える声で、私を呼ばないで",
+      "weekly_unique": 0,
+      "global_point": 34,
+      "weekly_point": 0,
+      "fav_novel_cnt": 7,
+      "ranks": {
+        "daily": null,
+        "weekly": null,
+        "monthly": null
+      }
+    }
+  ]
+}

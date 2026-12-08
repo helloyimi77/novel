@@ -391,14 +391,21 @@ body{
         <button class="ov-btn" id="themeToggleBtn">🌙 墨色モード</button>
       </div>
       <div class="date" id="lastUpdated"></div>
-      <div>KASASAGIアクセス解析データを反映</div>
+      <div>PVは過去の保存データ（自動更新停止中）</div>
     </div>
   </div>
+
+  <section class="overview" aria-labelledby="official-heading">
+    <div class="section-title"><h2 id="official-heading">なろう公式統計（毎日更新）</h2></div>
+    <p id="official-status" role="status">読み込み中…</p>
+    <ul id="official-works" style="line-height:1.8;padding-inline-start:1.5em;"></ul>
+    <p>作品名からKASASAGIのPVを直接確認できます。完結済などの条件別順位とカクヨムは対象外です。</p>
+  </section>
 
   <section class="overview">
     <div class="overview-head">
       <div class="section-title" style="margin-bottom:0;">
-        <h2>ダッシュボード</h2>
+        <h2>ダッシュボード（保存データ）</h2>
         <span class="en">Daily snapshot</span>
       </div>
       <div class="overview-controls">
@@ -406,7 +413,7 @@ body{
         <button class="ov-btn" id="todayDateBtn">今日</button>
         <button class="ov-btn" id="nextDateBtn">翌日 →</button>
         <input type="date" class="ov-date" id="overviewDate">
-        <button class="ov-btn primary" id="refreshBtn">↻ 最新データ</button>
+        <button class="ov-btn primary" id="refreshBtn">↻ 再読み込み</button>
       </div>
     </div>
     <div class="kpi-grid">
@@ -462,11 +469,12 @@ body{
 
   <div class="foot-note">
     データ出典：KASASAGI（なろうグループ アクセス解析）／カクヨム アクセス数ページ<br>
-    30分おきにGitHub Actionsが自動取得・更新しています（scripts/update_data.py）。急伸・完結などの注記も自動判定です。
+    PVは既存の保存データです。なろう公式統計のみ GitHub Actions で毎日更新します。
   </div>
 
 </div>
 
+<script src="official-stats.js" defer></script>
 <script src="data.js"></script>
 <script>
 document.getElementById('lastUpdated').textContent = LAST_UPDATED;

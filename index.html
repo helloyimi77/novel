@@ -307,6 +307,11 @@ body{
 
 /* ---------- overview dashboard ---------- */
 .overview{ margin-bottom:42px; }
+.archive-switch{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.archive-switch [aria-pressed="true"]{ background:var(--plum); color:#fff; border-color:var(--plum); }
+.archive-panel[hidden]{ display:none !important; }
+.archive-panel .section-title h3{ margin:0; font:inherit; font-weight:650; }
+
 .stats-folds{ margin-bottom:22px; }
 .stats-fold{ border-block-start:1px solid var(--border,rgba(128,128,128,.28)); }
 .stats-fold > summary{ cursor:pointer; padding:7px 0; }
@@ -400,6 +405,13 @@ body{
     </div>
   </div>
 
+  <div class="section-title">
+    <h2>本棚</h2>
+    <span class="en">書影から作品詳細を開く</span>
+  </div>
+
+  <div class="shelf"><div class="shelf-scroll" id="shelf"></div></div>
+
   <div class="stats-folds">
     <details class="stats-fold">
       <summary><h2 id="official-heading">なろう公式統計</h2></summary>
@@ -424,70 +436,70 @@ body{
     </details>
   </div>
 
-  <section class="overview">
-    <div class="overview-head">
-      <div class="section-title" style="margin-bottom:0;">
-        <h2>ダッシュボード（保存データ）</h2>
-        <span class="en">Daily snapshot</span>
+  <section class="overview" aria-labelledby="pv-archive-heading">
+    <div class="section-title"><h2 id="pv-archive-heading">PV集計（保存データ）</h2></div>
+    <div class="archive-switch" id="archive-switch" role="group" aria-label="PV集計の表示切り替え">
+      <button type="button" class="ov-btn" data-panel="archive-day" aria-controls="archive-day" aria-pressed="true">指定日</button>
+      <button type="button" class="ov-btn" data-panel="archive-total" aria-controls="archive-total" aria-pressed="false">累計</button>
+      <button type="button" class="ov-btn" data-panel="archive-week" aria-controls="archive-week" aria-pressed="false">直近7日</button>
+    </div>
+    <div class="archive-panel" id="archive-day">
+      <div class="overview-head">
+        <div class="section-title" style="margin-bottom:0;">
+          <h3>指定日の作品別PV</h3>
+          <span class="en">保存データ</span>
+        </div>
+        <div class="overview-controls">
+          <button class="ov-btn" id="prevDateBtn">← 前日</button>
+          <button class="ov-btn" id="todayDateBtn">最新保存日</button>
+          <button class="ov-btn" id="nextDateBtn">翌日 →</button>
+          <input type="date" class="ov-date" id="overviewDate">
+          <button class="ov-btn primary" id="refreshBtn">↻ 再読み込み</button>
+        </div>
       </div>
-      <div class="overview-controls">
-        <button class="ov-btn" id="prevDateBtn">← 前日</button>
-        <button class="ov-btn" id="todayDateBtn">今日</button>
-        <button class="ov-btn" id="nextDateBtn">翌日 →</button>
-        <input type="date" class="ov-date" id="overviewDate">
-        <button class="ov-btn primary" id="refreshBtn">↻ 再読み込み</button>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label" id="selectedDayLabel">指定日の総PV</div><div class="kpi-value" id="kpiDayPv">0</div><div class="kpi-sub" id="kpiDayBreakdown">なろう 0 / カクヨム 0</div></div>
+        <div class="kpi-card"><div class="kpi-label">全作品 累計PV</div><div class="kpi-value" id="kpiAllPv">0</div><div class="kpi-sub">なろう＋カクヨム</div></div>
+        <div class="kpi-card"><div class="kpi-label">なろう ブックマーク合計</div><div class="kpi-value" id="kpiBookmarks">0</div><div class="kpi-sub">全作品合計</div></div>
+        <div class="kpi-card"><div class="kpi-label">指定日トップ作品</div><div class="kpi-value" id="kpiTopPv">0</div><div class="kpi-sub" id="kpiTopTitle">-</div></div>
+      </div>
+      <div class="snapshot">
+        <div style="font-size:11px;color:var(--plum-soft);margin-bottom:8px;">作品を選ぶと詳細へ</div>
+        <div id="snapshotTable"></div>
+      </div>
+      <div class="changes-panel">
+        <div class="changes-title">
+          <div style="font-family:'Shippori Mincho',serif;font-weight:600;">指定日の変化</div>
+          <div style="font-size:10px;color:var(--text-dim);">PV・ポイント・ランキングから自動抽出</div>
+        </div>
+        <div class="changes-list" id="todayChanges"></div>
       </div>
     </div>
-    <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label" id="selectedDayLabel">指定日の総PV</div><div class="kpi-value" id="kpiDayPv">0</div><div class="kpi-sub" id="kpiDayBreakdown">なろう 0 / カクヨム 0</div></div>
-      <div class="kpi-card"><div class="kpi-label">全作品 累計PV</div><div class="kpi-value" id="kpiAllPv">0</div><div class="kpi-sub">なろう＋カクヨム</div></div>
-      <div class="kpi-card"><div class="kpi-label">なろう ブックマーク合計</div><div class="kpi-value" id="kpiBookmarks">0</div><div class="kpi-sub">全作品合計</div></div>
-      <div class="kpi-card"><div class="kpi-label">指定日トップ作品</div><div class="kpi-value" id="kpiTopPv">0</div><div class="kpi-sub" id="kpiTopTitle">-</div></div>
-    </div>
-    <div class="snapshot">
-      <div style="font-size:11px;color:var(--plum-soft);margin-bottom:8px;">指定日の作品別PV — 行をクリックすると詳細へ</div>
-      <div id="snapshotTable"></div>
-    </div>
-    <div class="changes-panel">
-      <div class="changes-title">
-        <div style="font-family:'Shippori Mincho',serif;font-weight:600;">今日の変化</div>
-        <div style="font-size:10px;color:var(--text-dim);">PV・ポイント・ランキングから自動抽出</div>
+    <div class="daily archive-panel" id="archive-total" hidden>
+      <div class="section-title">
+        <h3>累計PV一覧</h3>
+        <span class="en">Cumulative PV, all works</span>
       </div>
-      <div class="changes-list" id="todayChanges"></div>
+      <div id="cumulativeTableWrap"></div>
+      <div class="legend">
+        <span>低</span><span class="swatch" style="background:linear-gradient(90deg,#C9BEDA,#D89CAE,#E4CFA0,#A8506E)"></span><span>高（列内の相対値）</span>
+      </div>
+      <div style="font-size:10.5px;color:var(--text-dim);margin-top:10px;">※なろう・カクヨムは別サイト・別読者層の集計です。「合計」は参考値としての単純合算で、集計開始日も作品ごとに異なります</div>
+    </div>
+
+    <div class="daily archive-panel" id="archive-week" hidden>
+      <div class="section-title">
+        <h3>直近7日間の日別PV</h3>
+        <span class="en">保存データの最終日まで</span>
+      </div>
+      <div id="dailyTableWrap"></div>
+      <div class="legend">
+        <span>低</span><span class="swatch" style="background:linear-gradient(90deg,#C9BEDA,#D89CAE,#E4CFA0,#A8506E)"></span><span>高（行内の相対値）</span>
+      </div>
     </div>
   </section>
 
-  <div class="section-title">
-    <h2>本棚</h2>
-    <span class="en">Tap a spine to inspect</span>
-  </div>
-
-  <div class="shelf"><div class="shelf-scroll" id="shelf"></div></div>
-
   <div class="detail" id="detail"></div>
-
-  <div class="daily">
-    <div class="section-title">
-      <h2>累計PV一覧</h2>
-      <span class="en">Cumulative PV, all works</span>
-    </div>
-    <div id="cumulativeTableWrap"></div>
-    <div class="legend">
-      <span>低</span><span class="swatch" style="background:linear-gradient(90deg,#C9BEDA,#D89CAE,#E4CFA0,#A8506E)"></span><span>高（列内の相対値）</span>
-    </div>
-    <div style="font-size:10.5px;color:var(--text-dim);margin-top:10px;">※なろう・カクヨムは別サイト・別読者層の集計です。「合計」は参考値としての単純合算で、集計開始日も作品ごとに異なります</div>
-  </div>
-
-  <div class="daily">
-    <div class="section-title">
-      <h2>日別PV一覧</h2>
-      <span class="en">Day-by-day, all works</span>
-    </div>
-    <div id="dailyTableWrap"></div>
-    <div class="legend">
-      <span>低</span><span class="swatch" style="background:linear-gradient(90deg,#C9BEDA,#D89CAE,#E4CFA0,#A8506E)"></span><span>高（行内の相対値）</span>
-    </div>
-  </div>
 
   <div class="foot-note">
     データ出典：KASASAGI（なろうグループ アクセス解析）／カクヨム アクセス数ページ<br>
@@ -760,7 +772,10 @@ BOOKS.forEach((b)=>{
     ${!b.cover ? `<div class="cover-fallback"><div class="title-vert">${b.shortTitle}</div></div>` : ''}
     ${b.cover ? `<div class="cover-caption">${b.shortTitle}</div>` : ''}
   `;
-  el.addEventListener('click', ()=> selectBook(b.ncode));
+  el.addEventListener('click', ()=> {
+    selectBook(b.ncode);
+    document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'});
+  });
   shelf.appendChild(el);
 });
 
@@ -1291,7 +1306,7 @@ function buildDateAxis(){
     return { d, dow: DOW_JP[dow], cls };
   });
 }
-const DATE_AXIS = buildDateAxis();
+const DATE_AXIS = buildDateAxis().slice(-7);
 
 function heatColor(ratio){
   const stops = [
@@ -1331,7 +1346,7 @@ function renderDailyTable(){
     return `<tr>
       <th><span class="st-dot" style="background:${dotColor}"></span>${b.shortTitle}</th>
       ${cells}
-      <td class="row-total">${weekTotal(b).toLocaleString()}</td>
+      <td class="row-total">${sum(validVals).toLocaleString()}</td>
     </tr>`;
   }).join('');
 
@@ -1389,10 +1404,16 @@ themeToggleBtn.addEventListener('click', ()=>{
 });
 
 const overviewDate = document.getElementById('overviewDate');
-overviewDate.value = currentIso();
+function latestSavedDate(){
+  const d=DATE_AXIS.at(-1)?.d;
+  if(!d)return currentIso();
+  const [month,day]=d.split('/').map(x=>x.padStart(2,'0'));
+  return YEAR+'-'+month+'-'+day;
+}
+overviewDate.value = latestSavedDate();
 renderOverview(overviewDate.value);
 overviewDate.addEventListener('change', ()=>renderOverview(overviewDate.value));
-document.getElementById('todayDateBtn').addEventListener('click', ()=>{ overviewDate.value=currentIso(); renderOverview(overviewDate.value); });
+document.getElementById('todayDateBtn').addEventListener('click', ()=>{ overviewDate.value=latestSavedDate(); renderOverview(overviewDate.value); });
 document.getElementById('prevDateBtn').addEventListener('click', ()=>{ overviewDate.value=addDays(overviewDate.value,-1); renderOverview(overviewDate.value); });
 document.getElementById('nextDateBtn').addEventListener('click', ()=>{ overviewDate.value=addDays(overviewDate.value,1); renderOverview(overviewDate.value); });
 document.getElementById('refreshBtn').addEventListener('click', ()=>{
@@ -1400,6 +1421,19 @@ document.getElementById('refreshBtn').addEventListener('click', ()=>{
 });
 
 selectBook(BOOKS.find(b=>b.hot)?.ncode || BOOKS[0].ncode);
+(() => {
+  const group = document.getElementById('archive-switch');
+  const buttons = Array.from(group.querySelectorAll('button[data-panel]'));
+  function show(id) {
+    for (const button of buttons) {
+      const selected = button.dataset.panel === id;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.dataset.panel).hidden = !selected;
+    }
+  }
+  for (const button of buttons) button.addEventListener('click', () => show(button.dataset.panel));
+  show('archive-day');
+})();
 </script>
 </body>
 </html>

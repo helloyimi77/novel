@@ -402,6 +402,18 @@ body{
     <p>作品名からKASASAGIのPVを直接確認できます。完結済などの条件別順位とカクヨムは対象外です。</p>
   </section>
 
+  <section class="overview" aria-labelledby="kakuyomu-heading">
+    <div class="section-title"><h2 id="kakuyomu-heading">カクヨム日次記録</h2></div>
+    <p id="kakuyomu-status" role="status">読み込み中…</p>
+    <div style="overflow-x:auto">
+      <table id="kakuyomu-table" hidden style="width:100%;min-width:460px;text-align:right;line-height:1.8;">
+        <thead><tr><th scope="col" style="text-align:left">作品</th><th scope="col">累計PV</th><th scope="col">作品フォロワー</th><th scope="col">★合計</th></tr></thead>
+        <tbody id="kakuyomu-rows"></tbody>
+      </table>
+    </div>
+    <p>括弧内は前回の観測との差。初回は差分なし。カクヨムの暦日別PVとは異なります。</p>
+  </section>
+
   <section class="overview">
     <div class="overview-head">
       <div class="section-title" style="margin-bottom:0;">
@@ -475,6 +487,7 @@ body{
 </div>
 
 <script src="official-stats.js" defer></script>
+<script src="kakuyomu-stats.js" defer></script>
 <script src="data.js"></script>
 <script>
 document.getElementById('lastUpdated').textContent = LAST_UPDATED;

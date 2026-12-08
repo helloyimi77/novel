@@ -307,6 +307,11 @@ body{
 
 /* ---------- overview dashboard ---------- */
 .overview{ margin-bottom:42px; }
+.stats-folds{ margin-bottom:22px; }
+.stats-fold{ border-block-start:1px solid var(--border,rgba(128,128,128,.28)); }
+.stats-fold > summary{ cursor:pointer; padding:7px 0; }
+.stats-fold > summary h2{ display:inline; font:inherit; font-weight:650; }
+.stats-fold > div{ padding-block:4px 12px; }
 .overview-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
 .overview-controls{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
 .ov-btn,.ov-date{
@@ -395,24 +400,29 @@ body{
     </div>
   </div>
 
-  <section class="overview" aria-labelledby="official-heading">
-    <div class="section-title"><h2 id="official-heading">なろう公式統計（保存データ）</h2></div>
-    <p id="official-status" role="status">読み込み中…</p>
-    <ul id="official-works" style="line-height:1.8;padding-inline-start:1.5em;"></ul>
-    <p>作品名からKASASAGIのPVを直接確認できます。完結済などの条件別順位とカクヨムは対象外です。</p>
-  </section>
-
-  <section class="overview" aria-labelledby="kakuyomu-heading">
-    <div class="section-title"><h2 id="kakuyomu-heading">カクヨム日次記録</h2></div>
-    <p id="kakuyomu-status" role="status">読み込み中…</p>
-    <div style="overflow-x:auto">
-      <table id="kakuyomu-table" hidden style="width:100%;min-width:460px;text-align:right;line-height:1.8;">
-        <thead><tr><th scope="col" style="text-align:left">作品</th><th scope="col">累計PV</th><th scope="col">作品フォロワー</th><th scope="col">★合計</th></tr></thead>
-        <tbody id="kakuyomu-rows"></tbody>
-      </table>
-    </div>
-    <p>括弧内は前回の観測との差。初回は差分なし。カクヨムの暦日別PVとは異なります。</p>
-  </section>
+  <div class="stats-folds">
+    <details class="stats-fold">
+      <summary><h2 id="official-heading">なろう公式統計</h2></summary>
+      <div>
+        <p id="official-status" role="status">読み込み中…</p>
+        <ul id="official-works" style="line-height:1.8;padding-inline-start:1.5em;"></ul>
+        <p>作品名からKASASAGIのPVを直接確認できます。完結済などの条件別順位とカクヨムは対象外です。</p>
+      </div>
+    </details>
+    <details class="stats-fold">
+      <summary><h2 id="kakuyomu-heading">カクヨム日次記録</h2></summary>
+      <div>
+        <p id="kakuyomu-status" role="status">読み込み中…</p>
+        <div style="overflow-x:auto">
+          <table id="kakuyomu-table" hidden style="width:100%;min-width:460px;text-align:right;line-height:1.8;">
+            <thead><tr><th scope="col" style="text-align:left">作品</th><th scope="col">累計PV</th><th scope="col">作品フォロワー</th><th scope="col">★合計</th></tr></thead>
+            <tbody id="kakuyomu-rows"></tbody>
+          </table>
+        </div>
+        <p>括弧内は前回の観測との差。初回は差分なし。カクヨムの暦日別PVとは異なります。</p>
+      </div>
+    </details>
+  </div>
 
   <section class="overview">
     <div class="overview-head">
@@ -481,7 +491,7 @@ body{
 
   <div class="foot-note">
     データ出典：KASASAGI（なろうグループ アクセス解析）／カクヨム アクセス数ページ<br>
-    PV・なろう公式統計ともに保存データです。自動更新は停止中です。
+    このページの旧PVグラフは保存データです。
   </div>
 
 </div>

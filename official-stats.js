@@ -15,12 +15,12 @@
     const updated = Date.parse(data.updated_at);
     if (!Number.isFinite(updated) || !data.works?.length) throw new Error("Invalid snapshot");
     if (Date.now() - updated > 48 * 3600 * 1000) {
-      status.textContent = "自動更新は停止中です。保存した統計は取得から48時間以上経過しています。";
+      status.textContent = "前回の統計取得から48時間以上経過しています。";
       return;
     }
     status.textContent = "取得 " + new Intl.DateTimeFormat("ja-JP", {
       dateStyle: "short", timeStyle: "short", timeZone: "Asia/Tokyo",
-    }).format(updated) + " JST（自動更新停止中）／ 週間ユニークは公式APIの値で、PVとは別です。";
+    }).format(updated) + " JST／ 週間ユニークは公式APIの値で、PVとは別です。";
     const dates = document.createElement("p");
     dates.textContent = "ランキング集計日：" + Object.keys(label)
       .map(key => label[key] + " " + data.ranking_dates[key]).join(" ／ ");
